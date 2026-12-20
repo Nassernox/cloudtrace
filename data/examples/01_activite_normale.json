@@ -1,0 +1,104 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDALABOPERATEUR",
+        "arn": "arn:aws:iam::123456789012:user/operateur-lab",
+        "accountId": "123456789012",
+        "userName": "operateur-lab"
+      },
+      "eventTime": "2026-02-18T09:01:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.25",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "7cee34f7-a194-51c7-bb6e-297be9008000",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDALABOPERATEUR",
+        "arn": "arn:aws:iam::123456789012:user/operateur-lab",
+        "accountId": "123456789012",
+        "userName": "operateur-lab"
+      },
+      "eventTime": "2026-02-18T09:03:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.25",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "04b188b2-41a2-5cc1-b4c3-6434387d5c0f",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDALABOPERATEUR",
+        "arn": "arn:aws:iam::123456789012:user/operateur-lab",
+        "accountId": "123456789012",
+        "userName": "operateur-lab"
+      },
+      "eventTime": "2026-02-18T09:06:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListPolicies",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.25",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "13f8c268-f749-57e6-8b7f-625a0dca47ed",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDALABOPERATEUR",
+        "arn": "arn:aws:iam::123456789012:user/operateur-lab",
+        "accountId": "123456789012",
+        "userName": "operateur-lab"
+      },
+      "eventTime": "2026-02-18T09:09:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.25",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "b10c8674-12fe-5f79-8494-86daee0b8d42",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDALABOPERATEUR",
+        "arn": "arn:aws:iam::123456789012:user/operateur-lab",
+        "accountId": "123456789012",
+        "userName": "operateur-lab"
+      },
+      "eventTime": "2026-02-18T09:12:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.25",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "a2dba46f-ab76-55f9-8b1d-32545a237153",
+      "eventType": "AwsApiCall",
+      "recipientAccountId": "123456789012"
+    }
+  ]
+}

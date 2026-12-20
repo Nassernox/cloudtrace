@@ -1,0 +1,3 @@
+﻿méthode,fenêtres,précision,rappel,F1,fausses_alertes,fenêtres_manquées
+Règles,180,0.741,1.0,0.851,15,0
+Isolation Forest,180,0.733,0.256,0.379,4,32

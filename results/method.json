@@ -1,0 +1,6 @@
+{
+  "unit": "identity / 15-minute UTC window",
+  "delay": "window end minus first injected event, detected cases only",
+  "threshold": "97th percentile of normal validation raw scores, strict greater-than",
+  "seed": 42
+}

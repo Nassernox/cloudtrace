@@ -1,0 +1,17 @@
+﻿méthode,identité,fenêtres_normales,fausses_alertes,taux
+Règles,arn:aws:iam::123456789012:user/admin-cloud,18,1,0.056
+Règles,arn:aws:iam::123456789012:user/audit-lecture,14,2,0.143
+Règles,arn:aws:iam::123456789012:user/deploy-role,18,1,0.056
+Règles,arn:aws:iam::123456789012:user/ops-prod,17,2,0.118
+Règles,arn:aws:iam::123456789012:user/ops-secours,20,1,0.05
+Règles,arn:aws:iam::123456789012:user/support,18,1,0.056
+Règles,arn:aws:iam::123456789012:user/svc-backup,15,3,0.2
+Règles,arn:aws:iam::123456789012:user/svc-inventaire,17,4,0.235
+Isolation Forest,arn:aws:iam::123456789012:user/admin-cloud,18,1,0.056
+Isolation Forest,arn:aws:iam::123456789012:user/audit-lecture,14,0,0.0
+Isolation Forest,arn:aws:iam::123456789012:user/deploy-role,18,0,0.0
+Isolation Forest,arn:aws:iam::123456789012:user/ops-prod,17,1,0.059
+Isolation Forest,arn:aws:iam::123456789012:user/ops-secours,20,1,0.05
+Isolation Forest,arn:aws:iam::123456789012:user/support,18,0,0.0
+Isolation Forest,arn:aws:iam::123456789012:user/svc-backup,15,0,0.0
+Isolation Forest,arn:aws:iam::123456789012:user/svc-inventaire,17,1,0.059

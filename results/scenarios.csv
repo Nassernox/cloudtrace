@@ -1,0 +1,7 @@
+﻿méthode,scénario,cas,détectés,rappel,délai_moyen_min
+Règles,droits_admin,15,15,1.0,5.0
+Règles,echecs_connexion,13,13,1.0,5.0
+Règles,nouvelle_cle,15,15,1.0,5.0
+Isolation Forest,droits_admin,15,6,0.4,5.0
+Isolation Forest,echecs_connexion,13,0,0.0,
+Isolation Forest,nouvelle_cle,15,5,0.333,5.0

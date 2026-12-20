@@ -1,0 +1,5 @@
+streamlit==1.50.0
+pandas==2.2.3
+numpy==2.3.5
+pydantic==2.13.4
+scikit-learn==1.8.0
