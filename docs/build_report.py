@@ -38,7 +38,7 @@ pages=[
 ("Comparaison","Les deux méthodes sont évaluées séparément. Dans l'interface, une fenêtre est signalée si une règle se déclenche ou si le score brut dépasse le seuil. Le rang affiché ne mesure pas une probabilité de compromission.")
 ]),
 ("Réalisation et essais",[
-("Exécution","Ouvrir le dossier dans PyCharm avec Python 3.12, installer requirements.txt et lancer main.py. Le serveur écoute sur 127.0.0.1. Le fichier README décrit les commandes et les formats acceptés."),
+("Exécution","Ouvrir le dossier dans PyCharm avec Python 3.14, installer requirements.txt et lancer main.py. Le serveur écoute sur 127.0.0.1. Le fichier README décrit les commandes et les formats acceptés."),
 ("Vérifications","Les tests couvrent les formats JSON et gzip, l'historique CloudTrail, les entrées invalides, les doublons, le regroupement et les alertes. Ils vérifient aussi le contenu du ZIP et le démarrage de l'interface."),
 ("Traçabilité","Chaque analyse conserve la date UTC, l'empreinte du fichier et le nombre de fenêtres signalées dans var/audit.jsonl. L'export inclut une copie de l'entrée d'audit et les réglages utilisés.")
 ]),

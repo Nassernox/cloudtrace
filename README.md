@@ -5,8 +5,8 @@ Application locale d'analyse de journaux AWS CloudTrail centrée sur les activit
 ## Démarrer dans PyCharm
 
 1. Décompresser le ZIP et ouvrir le dossier `CloudTrace` dans PyCharm.
-2. Dans les réglages du projet, créer un environnement virtuel avec Python 3.12 et le choisir comme interpréteur.
-3. Dans le terminal du projet, installer les dépendances avec `python -m pip install -r requirements.txt`.
+2. Dans les réglages du projet, créer un environnement virtuel avec CPython 3.14 standard (64 bits) et le choisir comme interpréteur.
+3. Dans le terminal du projet, installer les dépendances avec `python -m pip install --only-binary=:all: -r requirements.txt`.
 4. Lancer `main.py` avec Run. Ouvrir l'adresse locale affichée, généralement http://127.0.0.1:8501.
 
 Le projet ne demande aucun compte AWS. Pour arrêter le serveur, utiliser Stop dans PyCharm ou Ctrl+C dans le terminal.
