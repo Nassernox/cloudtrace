@@ -71,7 +71,20 @@ class CloudTraceTests(unittest.TestCase):
             app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
         self.assertFalse(app.exception)
         self.assertEqual(app.title[0].value, "Analyse des journaux")
+        self.assertEqual(len(app.dataframe), 0)
+        self.assertEqual(len(app.get("file_uploader")), 1)
+        self.assertEqual(len(app.tabs), 0)
+
+    def test_uploaded_interface(self):
+        class Upload:
+            def getvalue(inner):
+                return self.raw
+        with patch("streamlit.file_uploader", return_value=Upload()), patch("engine.write_audit"):
+            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+        self.assertFalse(app.exception, str(app.exception))
         self.assertEqual(len(app.dataframe), 2)
+        self.assertEqual(len(app.get("imgs")), 1)
+        self.assertEqual(len(app.tabs), 0)
 
     def test_evaluation(self):
         from evaluate import evaluate

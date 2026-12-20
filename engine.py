@@ -14,10 +14,11 @@ import pandas as pd
 from pydantic import AwareDatetime, BaseModel, ConfigDict, ValidationError
 from sklearn.ensemble import IsolationForest
 
+from rules import ADMIN_POLICY, RULES, event_rules, reasons_for, window_rules
+
 ROOT = Path(__file__).resolve().parent
 LIMIT = 10 * 1024 * 1024
 WINDOW = "15min"
-ADMIN_POLICY = "arn:aws:iam::aws:policy/AdministratorAccess"
 FEATURES = ["events", "actions", "sources", "login_failures", "admin_requests",
             "key_requests", "changes", "change_share", "failure_share"]
 
@@ -29,6 +30,7 @@ class Identity(BaseModel):
     principalId: str | None = None
     accountId: str | None = None
     invokedBy: str | None = None
+    userName: str | None = None
 
     def name(self):
         if self.arn:
@@ -52,6 +54,7 @@ class Event(BaseModel):
     sourceIPAddress: str | None = None
     requestParameters: dict | None = None
     responseElements: dict | None = None
+    additionalEventData: dict | None = None
     errorCode: str | None = None
     errorMessage: str | None = None
 
@@ -105,6 +108,10 @@ def read_log(raw: bytes) -> pd.DataFrame:
                 "target": str(params.get("userName") or params.get("roleName") or params.get("groupName") or ""),
                 "policy": str(params.get("policyArn") or ""),
                 "failed": failed,
+                "denied": bool(event.errorCode and any(
+                    term in event.errorCode.lower() for term in ("accessdenied", "unauthorized", "notauthorized")
+                )),
+                "rule_ids": event_rules(event, params, response, event.additionalEventData or {}),
                 "login_failure": event.eventSource == "signin.amazonaws.com" and event.eventName == "ConsoleLogin" and failed,
                 "admin": iam and event.eventName in ("AttachUserPolicy", "AttachRolePolicy", "AttachGroupPolicy")
                          and params.get("policyArn") == ADMIN_POLICY,
@@ -126,18 +133,14 @@ def group_events(events: pd.DataFrame) -> pd.DataFrame:
     ).reset_index()
     grouped["change_share"] = grouped["changes"] / grouped["events"]
     grouped["failure_share"] = events.groupby(["identity", "window"], sort=True)["failed"].mean().to_numpy()
+    hits = {(identity, window): window_rules(block)
+            for (identity, window), block in events.groupby(["identity", "window"], sort=True)}
+    grouped["rule_ids"] = [hits[(row.identity, row.window)] for row in grouped.itertuples()]
     return grouped
 
 
 def rule_reasons(row) -> list[str]:
-    reasons = []
-    if row["admin_requests"]:
-        reasons.append("Demande de rattachement AdministratorAccess")
-    if row["key_requests"]:
-        reasons.append("Demande de création de clé d'accès")
-    if row["login_failures"] >= 4:
-        reasons.append("Au moins 4 échecs de connexion")
-    return reasons
+    return reasons_for(row["rule_ids"])
 
 
 def load_corpus(name: str) -> pd.DataFrame:
@@ -178,7 +181,7 @@ def analyze(windows: pd.DataFrame, model: Model) -> pd.DataFrame:
     raw = -model.forest.score_samples(result[FEATURES])
     result["score"] = np.round(100 * np.searchsorted(model.reference, raw, side="right") / len(model.reference), 1)
     result["ml_alert"] = raw > model.threshold
-    result["reasons"] = [rule_reasons(row) for _, row in result.iterrows()]
+    result["reasons"] = result["rule_ids"].map(reasons_for)
     result["rule_alert"] = result["reasons"].map(bool)
     result["alert"] = result["rule_alert"] | result["ml_alert"]
     return result
@@ -218,9 +221,10 @@ def export_results(events: pd.DataFrame, windows: pd.DataFrame, audit: dict, mod
     table["reasons"] = table["reasons"].map(" | ".join)
     columns = ["identity", "window", *FEATURES, "score", "rule_alert", "ml_alert", "alert", "reasons"]
     table = table[columns]
-    timeline = events[["time", "identity", "action", "service", "ip", "target", "policy", "event_id", "failed", "window"]]
+    timeline = events[["time", "identity", "action", "service", "ip", "target", "policy", "event_id", "failed", "window", "rule_ids"]].copy()
+    timeline["rule_ids"] = timeline["rule_ids"].map(", ".join)
     settings = {"window_minutes": 15, "model": "IsolationForest", "seed": 42,
-                "trees": 150, "raw_threshold": model.threshold,
+                "trees": 150, "rule_count": len(RULES), "raw_threshold": model.threshold,
                 "score": "Percentile du score brut parmi les fenêtres normales de validation",
                 "alert": "Règle ou score brut supérieur au seuil"}
     output = BytesIO()

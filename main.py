@@ -5,6 +5,9 @@ import sys
 
 
 def main():
+    if sys.version_info[:2] != (3, 14):
+        print("CloudTrace requires Python 3.14. Select the project interpreter in PyCharm.")
+        return 1
     root = Path(__file__).resolve().parent
     return subprocess.call(
         [sys.executable, "-m", "streamlit", "run", str(root / "app.py"),

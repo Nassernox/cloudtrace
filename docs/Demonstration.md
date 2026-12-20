@@ -2,11 +2,9 @@
 
 | Temps | Action |
 | --- | --- |
-| 0:00-1:00 | Ouvrir CloudTrace et choisir « Activité normale ». Afficher toutes les fenêtres. |
-| 1:00-2:00 | Choisir « Changement de droits » et montrer la fenêtre signalée. |
-| 2:00-4:00 | Sélectionner la fenêtre. Lire l'action, la cible et la politique dans la chronologie. |
-| 4:00-5:00 | Ouvrir « Méthodes » et expliquer les deux signaux. |
-| 5:00-6:00 | Importer un JSON inédit fourni pour la démonstration, ou utiliser un exemple local. |
-| 6:00-7:00 | Exporter les résultats et ouvrir alerts.csv et timeline.csv. |
-
-Les exemples sont dans data/examples. Pour un fichier fourni par le jury, choisir « Fichier local » puis importer le fichier.
+| 0:00-1:00 | Ouvrir CloudTrace et importer `data/examples/01_activite_normale.json`. |
+| 1:00-2:00 | Importer `data/examples/02_changement_droits.json` et lire le graphique. |
+| 2:00-4:00 | Sélectionner la fenêtre signalée. Lire les règles et la chronologie. |
+| 4:00-5:00 | Comparer le score et les règles de la fenêtre sélectionnée. |
+| 5:00-6:00 | Exporter les résultats et ouvrir `alerts.csv` et `timeline.csv`. |
+| 6:00-7:00 | Présenter les mesures du test dans le rapport. |
